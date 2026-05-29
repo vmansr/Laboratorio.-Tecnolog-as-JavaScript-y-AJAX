@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio Avanzado: JS & AJAX</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <h1><i class="fa-solid fa-code-branch"></i> Laboratorio de Desarrollo Web</h1>
+            <p>Componentes Avanzados de JavaScript & Peticiones Asíncronas (AJAX)</p>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section class="card-section">
+            <h2><i class="fa-solid fa-cube"></i> Ejercicios JavaScript</h2>
+            <div class="grid-presets">
+                
+                <div class="card">
+                    <h3>1. Detector de Palíndromos</h3>
+                    <div class="form-group">
+                        <label for="input-palindromo" class="sr-only">Texto para evaluar como palíndromo</label>
+                        <input type="text" id="input-palindromo" placeholder="Ej: Anita lava la tina" autocomplete="off">
+                        <button id="btn-palindromo" type="button"><i class="fa-solid fa-magnifying-glass"></i> Evaluar</button>
+                    </div>
+                    <div class="form-group pal-example-group">
+                        <label for="pal-ejemplos" class="sr-only">Selecciona un ejemplo de texto</label>
+                        <select id="pal-ejemplos" class="pal-example-select" aria-label="Ejemplos de palíndromos y no palíndromos">
+                            <optgroup label="Palíndromos">
+                                <option value="Anita lava la tina">Ejemplo 1 (Sí): Anita lava la tina</option>
+                                <option value="Dabale arroz a la zorra el abad">Ejemplo 2 (Sí): Dabale arroz a la zorra el abad</option>
+                                <option value="Reconocer">Ejemplo 3 (Sí): Reconocer</option>
+                                <option value="Somos o no somos">Ejemplo 4 (Sí): Somos o no somos</option>
+                                <option value="La ruta natural">Ejemplo 5 (Sí): La ruta natural</option>
+                            </optgroup>
+                            <optgroup label="No palíndromos">
+                                <option value="Hola mundo">Ejemplo 6 (No): Hola mundo</option>
+                                <option value="JavaScript es genial">Ejemplo 7 (No): JavaScript es genial</option>
+                                <option value="Aprender programacion">Ejemplo 8 (No): Aprender programacion</option>
+                            </optgroup>
+                        </select>
+                        <button id="btn-pal-ejemplo" type="button" class="btn-secondary"><i class="fa-solid fa-font"></i> Cargar ejemplo</button>
+                    </div>
+                    <div id="res-palindromo" class="result-box" role="status" aria-live="polite">Esperando entrada...</div>
+                </div>
+
+                <div class="card">
+                    <h3>2. Comparador de Números</h3>
+                    <div class="form-group inline">
+                        <label for="num1" class="sr-only">Primer número</label>
+                        <input type="number" id="num1" placeholder="Nº 1" inputmode="decimal">
+                        <label for="num2" class="sr-only">Segundo número</label>
+                        <input type="number" id="num2" placeholder="Nº 2" inputmode="decimal">
+                    </div>
+                    <button id="btn-comparar" type="button" class="w-100"><i class="fa-solid fa-greater-than-equal"></i> Comparar</button>
+                    <div id="res-mayor" class="result-box" role="status" aria-live="polite">Esperando números...</div>
+                </div>
+
+                <div class="card col-span-2">
+                    <h3>3 y 4. Analizador Experto de Vocales</h3>
+                    <div class="form-group">
+                        <label for="input-frase" class="sr-only">Frase para analizar vocales</label>
+                        <input type="text" id="input-frase" placeholder="Escribe una frase aquí para extraer sus vocales..." autocomplete="off">
+                        <button id="btn-analizar" type="button"><i class="fa-solid fa-chart-simple"></i> Analizar Frase</button>
+                    </div>
+                    <div class="dual-results">
+                        <div>
+                            <h4>Vocales encontradas:</h4>
+                            <div id="res-vocales-lista" class="result-box" role="status" aria-live="polite">--</div>
+                        </div>
+                        <div>
+                            <h4>Conteo detallado:</h4>
+                            <div id="res-vocales-conteo" class="result-box" role="status" aria-live="polite">--</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="card-section ajax-section">
+            <h2><i class="fa-solid fa-network-wired"></i> Inspector de Peticiones AJAX</h2>
+            
+            <div class="card url-bar-card">
+                <div class="ajax-input-group">
+                    <span class="badge-method">GET</span>
+                    <label for="url-request" class="sr-only">URL para petición AJAX</label>
+                    <input type="text" id="url-request" placeholder="URL del servidor" autocomplete="off">
+                    <label for="url-ejemplos" class="sr-only">Selecciona una URL de ejemplo con CORS</label>
+                    <select id="url-ejemplos" class="url-select" aria-label="URLs de ejemplo compatibles con CORS">
+                        <option value="https://jsonplaceholder.typicode.com/todos/1">Ejemplo 1: JSONPlaceholder Todo</option>
+                        <option value="https://jsonplaceholder.typicode.com/users/1">Ejemplo 2: JSONPlaceholder User</option>
+                        <option value="https://api.github.com/repos/microsoft/vscode">Ejemplo 3: GitHub API Repo</option>
+                        <option value="https://api.publicapis.org/entries">Ejemplo 4: Public APIs</option>
+                        <option value="https://catfact.ninja/fact">Ejemplo 5: Cat Fact</option>
+                    </select>
+                    <button id="btn-ejemplo" type="button" class="btn-secondary"><i class="fa-solid fa-flask"></i> Cargar URL de ejemplo</button>
+                    <button id="btn-ajax" type="button"><i class="fa-solid fa-paper-plane"></i> Mostrar Contenidos</button>
+                </div>
+            </div>
+
+            <div class="ajax-grid">
+                <div class="ajax-meta-panel">
+                    <div class="card compact">
+                        <h4><i class="fa-solid fa-spinner"></i> Estado de la Petición</h4>
+                        <div id="ajax-estado" class="status-indicator state-0" role="status" aria-live="polite">No iniciada</div>
+                    </div>
+                    
+                    <div class="card compact">
+                        <h4><i class="fa-solid fa-circle-info"></i> Código de Estado</h4>
+                        <div id="ajax-codigo" class="status-indicator" role="status" aria-live="polite">--</div>
+                    </div>
+
+                    <div class="card compact">
+                        <h4><i class="fa-solid fa-list-check"></i> Cabeceras HTTP de la Respuesta</h4>
+                        <pre id="ajax-cabeceras" class="headers-box">Las cabeceras aparecerán aquí...</pre>
+                    </div>
+                </div>
+
+                <div class="ajax-content-panel">
+                    <div class="card content-card">
+                        <h4><i class="fa-solid fa-file-code"></i> Zona de Contenidos (Response Body)</h4>
+                        <div id="ajax-contenido" class="content-display">
+                            <p class="placeholder-text">Presiona "Mostrar Contenidos" para realizar la petición asíncrona.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 - Laboratorio de Ingeniería Web Avanzada. Diseñado con enfoque UX/UI.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
